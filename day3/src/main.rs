@@ -22,12 +22,12 @@ fn main() {
             if line[i] == '#' as u8 {
                 let mut distances: Vec<(usize, usize)> = Vec::new();
                 let mut dist_x = 0;
-                let max_x = line_length - curr_y;//this is wrong
+                let max_x = line_length - (i+1);//this is wrong
                 let max_y = max_columns - i;//this is wrong use linelength and max columns instead
-                for x_check in (i + 1)..(max_x+i) {
+                for x_check in (i + 1)..max_x {
                     dist_x += 1;
                     let mut dist_y = 0;
-                    for y_check in curr_y..(max_y+curr_y) {
+                    for y_check in curr_y..max_y {
                         if map[y_check][x_check] == '#' as u8 {
                             distances.push((dist_x, dist_y));
                             // println!()
